@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"/>
+  <meta name="mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="default"/>
+  <meta name="theme-color" content="#3b82f6"/>
+  <title>Stopwatch | SkillCraft Technology</title>
+  <link href="https://fonts.googleapis.com/css2?family=Share+Tech+Mono&family=Inter:wght@400;600;700&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+  <h1>SkillCraft Technology — Stopwatch</h1>
+
+  <div class="card">
+
+    <!-- Time Display -->
+    <div class="display-wrap">
+      <div class="display" id="display">
+        <span id="d-hh">00</span><span class="sep">:</span>
+        <span id="d-mm">00</span><span class="sep">:</span>
+        <span id="d-ss">00</span><span class="sep">:</span>
+        <span id="d-ms">000</span>
+      </div>
+    </div>
+
+    <!-- Main Controls -->
+    <div class="controls">
+      <button class="btn" id="btn-pause"  onclick="pauseWatch()">Pause</button>
+      <button class="btn" id="btn-start"  onclick="startWatch()">Start</button>
+      <button class="btn" id="btn-reset"  onclick="resetWatch()">Reset</button>
+    </div>
+
+    <!-- Lap Button -->
+    <div class="lap-row">
+      <button id="btn-lap" onclick="recordLap()" disabled>+ Lap</button>
+    </div>
+
+    <!-- Lap Times -->
+    <div class="lap-section" id="lap-section">
+      <div class="lap-header">
+        <span>Lap</span>
+        <span>Time</span>
+      </div>
+      <div class="lap-list" id="lap-list"></div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

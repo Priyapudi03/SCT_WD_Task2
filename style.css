@@ -1,0 +1,217 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  min-height: 100dvh; /* dynamic viewport for mobile browsers */
+  background: #3b82f6;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Inter', sans-serif;
+  padding: 16px;
+  -webkit-tap-highlight-color: transparent; /* remove tap flash on mobile */
+}
+
+h1 {
+  color: #fff;
+  font-size: clamp(0.75rem, 3vw, 1rem);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+  opacity: 0.9;
+  text-align: center;
+}
+
+/* ── Card ── */
+.card {
+  background: #fff;
+  border-radius: 18px;
+  padding: clamp(20px, 5vw, 36px) clamp(16px, 6vw, 40px) clamp(24px, 5vw, 40px);
+  width: 100%;
+  max-width: 560px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+}
+
+/* ── Display ── */
+.display-wrap {
+  background: #f0f7ff;
+  border: 2px solid #cce0ff;
+  border-radius: 10px;
+  padding: clamp(18px, 5vw, 28px) 12px;
+  text-align: center;
+  margin-bottom: clamp(20px, 5vw, 32px);
+}
+
+.display {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: clamp(1.7rem, 9vw, 3.2rem);
+  color: #2563eb;
+  letter-spacing: 0.04em;
+  user-select: none;
+  white-space: nowrap;
+}
+
+.display .sep {
+  color: #2563eb;
+  margin: 0 1px;
+}
+
+/* ── Main Buttons ── */
+.controls {
+  display: flex;
+  gap: clamp(8px, 3vw, 14px);
+  justify-content: center;
+  margin-bottom: clamp(16px, 4vw, 28px);
+}
+
+.btn {
+  flex: 1;
+  padding: clamp(14px, 4vw, 18px) 8px;
+  border: none;
+  border-radius: 10px;
+  font-size: clamp(0.88rem, 3.5vw, 1rem);
+  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  cursor: pointer;
+  color: #fff;
+  letter-spacing: 0.03em;
+  transition: transform 0.1s, filter 0.15s;
+  /* minimum touch target: 48px height */
+  min-height: 48px;
+  touch-action: manipulation;
+}
+
+.btn:active {
+  transform: scale(0.95);
+}
+
+/* hover only on non-touch devices */
+@media (hover: hover) {
+  .btn:hover { filter: brightness(1.1); }
+}
+
+#btn-pause { background: #1e3a5f; }
+#btn-start { background: #dc2626; }
+#btn-reset { background: #16a34a; }
+
+/* ── Lap Button ── */
+.lap-row {
+  text-align: center;
+  margin-bottom: clamp(16px, 4vw, 24px);
+}
+
+#btn-lap {
+  background: transparent;
+  border: 2px solid #3b82f6;
+  color: #3b82f6;
+  border-radius: 8px;
+  padding: 12px 32px;
+  font-size: clamp(0.88rem, 3.5vw, 0.95rem);
+  font-weight: 600;
+  cursor: pointer;
+  font-family: 'Inter', sans-serif;
+  transition: background 0.15s, color 0.15s;
+  min-height: 48px;
+  touch-action: manipulation;
+  width: 100%;
+  max-width: 200px;
+}
+
+@media (hover: hover) {
+  #btn-lap:hover:not(:disabled) {
+    background: #3b82f6;
+    color: #fff;
+  }
+}
+
+#btn-lap:active:not(:disabled) {
+  background: #3b82f6;
+  color: #fff;
+  transform: scale(0.97);
+}
+
+#btn-lap:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+/* ── Lap List ── */
+.lap-section {
+  display: none;
+}
+
+.lap-section.visible {
+  display: block;
+}
+
+.lap-header {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: #94a3b8;
+  padding: 0 4px 8px;
+  border-bottom: 1px solid #e2e8f0;
+  margin-bottom: 6px;
+}
+
+.lap-list {
+  max-height: 220px;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch; /* smooth scroll on iOS */
+  scrollbar-width: thin;
+  scrollbar-color: #cbd5e1 transparent;
+}
+
+.lap-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: clamp(8px, 2.5vw, 11px) 4px;
+  border-bottom: 1px solid #f1f5f9;
+  font-size: clamp(0.82rem, 3vw, 0.92rem);
+  animation: fadeIn 0.2s ease;
+}
+
+.lap-item:last-child {
+  border-bottom: none;
+}
+
+.lap-num {
+  color: #64748b;
+  font-weight: 600;
+}
+
+.lap-time {
+  font-family: 'Share Tech Mono', monospace;
+  color: #1e40af;
+  font-size: clamp(0.82rem, 3vw, 0.95rem);
+}
+
+.lap-best  .lap-num,
+.lap-best  .lap-time { color: #16a34a; }
+
+.lap-worst .lap-num,
+.lap-worst .lap-time { color: #dc2626; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ── Small phones (< 360px) ── */
+@media (max-width: 359px) {
+  .display {
+    font-size: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+  .btn { font-size: 0.8rem; }
+}
